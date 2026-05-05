@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amer — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── DARK THEME (default) — exact Smart Study Planner palette ── */
+:root {
+  --bg:            #0d0d1a;
+  --bg2:           #11112a;
+  --surface:       #16162e;
+  --surface2:      #1c1c38;
+  --surface3:      #22224a;
+  --border:        rgba(124,92,252,0.12);
+  --border2:       rgba(124,92,252,0.28);
+  --text:          #e8e6f4;
+  --text2:         #8a87b0;
+  --text3:         #5a5880;
+  --accent:        #7c5cfc;
+  --accent2:       #a87fff;
+  --accent-bg:     rgba(124,92,252,0.12);
+  --accent-border: rgba(124,92,252,0.3);
+  --glow:          rgba(124,92,252,0.22);
+  --nav-bg:        rgba(13,13,26,0.9);
+  --card:          #16162e;
+  --card-border:   rgba(124,92,252,0.13);
+  --tag-bg:        rgba(124,92,252,0.1);
+  --tag-text:      #a87fff;
+  --tag-border:    rgba(124,92,252,0.22);
+  --stat-bg:       #1c1c38;
+}
+/* ── LIGHT THEME ── */
+[data-theme="light"] {
+  --bg:            #f4f2ff;
+  --bg2:           #ede9ff;
+  --surface:       #ffffff;
+  --surface2:      #f0ecff;
+  --surface3:      #e4dfff;
+  --border:        rgba(100,60,200,0.1);
+  --border2:       rgba(100,60,200,0.22);
+  --text:          #1a1630;
+  --text2:         #5a5278;
+  --text3:         #9088b0;
+  --accent:        #6b3fe8;
+  --accent2:       #9970ff;
+  --accent-bg:     rgba(107,63,232,0.08);
+  --accent-border: rgba(107,63,232,0.22);
+  --glow:          rgba(107,63,232,0.14);
+  --nav-bg:        rgba(244,242,255,0.9);
+  --card:          #ffffff;
+  --card-border:   rgba(100,60,200,0.1);
+  --tag-bg:        rgba(107,63,232,0.07);
+  --tag-text:      #6b3fe8;
+  --tag-border:    rgba(107,63,232,0.18);
+  --stat-bg:       #ede9ff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  transition:background .4s,color .4s;
+  overflow-x:hidden;min-height:100vh;
+}
+[dir="ltr"] body{font-family:'DM Sans',sans-serif}
+[dir="rtl"] body{font-family:'Noto Kufi Arabic',sans-serif}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 52px;height:66px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background .4s,border-color .3s;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:20px;font-weight:800;color:var(--text);
+}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent2)}
+.nav-controls{display:flex;align-items:center;gap:8px}
+.ctrl-btn{
+  display:flex;align-items:center;justify-content:center;
+  height:36px;padding:0 14px;min-width:36px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:10px;cursor:pointer;font-size:13px;
+  color:var(--text2);font-family:inherit;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.ctrl-btn:hover{background:var(--surface2);color:var(--accent2);border-color:var(--accent-border)}
+.lang-btn{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:130px 52px 90px;position:relative;overflow:hidden;
+}
+.hero-orb{
+  position:absolute;right:-100px;top:50%;transform:translateY(-50%);
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,92,252,.15) 0%,rgba(124,92,252,.04) 50%,transparent 70%);
+  pointer-events:none;
+}
+.hero-orb2{
+  position:absolute;left:-150px;bottom:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(60,20,180,.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:2px;color:var(--accent2);text-transform:uppercase;
+  background:var(--accent-bg);border:1px solid var(--accent-border);
+  border-radius:6px;padding:6px 14px;margin-bottom:32px;width:fit-content;
+}
+.hero-tag-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--accent);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(60px,9vw,122px);
+  font-weight:800;line-height:.88;letter-spacing:-4px;
+  color:var(--text);margin-bottom:30px;
+}
+.hero-name .hi{color:var(--text2);font-size:.6em;letter-spacing:-2px}
+.hero-name .accent{
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  font-size:clamp(15px,1.8vw,18px);color:var(--text2);
+  max-width:500px;line-height:1.85;margin-bottom:52px;font-weight:300;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-main{
+  background:var(--accent);color:#fff;
+  font-size:13px;font-weight:500;padding:14px 30px;border-radius:10px;border:none;
+  cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block;
+  box-shadow:0 4px 24px var(--glow);
+  transition:opacity .2s,transform .15s,box-shadow .2s;
+}
+.btn-main:hover{opacity:.88;transform:translateY(-2px);box-shadow:0 10px 32px var(--glow)}
+.btn-ghost{
+  background:var(--surface);color:var(--text2);
+  font-size:13px;font-weight:500;padding:14px 30px;border-radius:10px;
+  border:1px solid var(--border2);cursor:pointer;font-family:inherit;
+  text-decoration:none;display:inline-block;
+  transition:background .2s,color .2s,transform .15s;
+}
+.btn-ghost:hover{background:var(--surface2);color:var(--text);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:44px;left:52px;
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;
+}
+.scroll-line{width:44px;height:1px;background:var(--text3)}
+[dir="rtl"] .scroll-line{display:none}
+[dir="rtl"] .hero-scroll{left:auto;right:52px}
+
+/* SECTION COMMONS */
+section{padding:104px 52px;border-top:1px solid var(--border)}
+.sec-header{display:flex;align-items:baseline;gap:16px;margin-bottom:68px}
+.sec-num{font-family:'Syne',sans-serif;font-size:12px;color:var(--accent);font-weight:700;letter-spacing:2px}
+.sec-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(28px,4vw,48px);font-weight:800;
+  color:var(--text);letter-spacing:-1.5px;
+}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}
+.about-text p{font-size:16px;line-height:1.9;color:var(--text2);margin-bottom:22px;font-weight:300}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-box{
+  background:var(--stat-bg);border:1px solid var(--border);
+  border-radius:14px;padding:24px 20px;
+  transition:border-color .25s,transform .2s;
+}
+.stat-box:hover{border-color:var(--accent-border);transform:translateY(-2px)}
+.stat-num{
+  font-family:'Syne',sans-serif;font-size:38px;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-1px;margin-bottom:6px;
+}
+.stat-label{font-size:12px;color:var(--text3);letter-spacing:.3px}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.skill-cat{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:16px;padding:28px;
+  transition:border-color .25s,transform .2s;
+}
+.skill-cat:hover{border-color:var(--accent-border);transform:translateY(-3px)}
+.skill-cat-icon{
+  width:42px;height:42px;background:var(--accent-bg);border:1px solid var(--accent-border);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:18px;color:var(--accent2);
+}
+.skill-cat-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:20px}
+.skill-list{display:flex;flex-direction:column;gap:14px}
+.skill-item{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--text2)}
+.skill-bar{width:80px;height:3px;background:var(--surface3);border-radius:2px;overflow:hidden}
+.skill-fill{
+  height:100%;border-radius:2px;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width 1.1s cubic-bezier(.4,0,.2,1);
+}
+
+/* PROJECTS */
+.projects-list{display:flex;flex-direction:column;gap:24px}
+.proj-card{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:20px;padding:44px;
+  display:grid;grid-template-columns:1fr auto;gap:36px;align-items:start;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .2s;
+}
+.proj-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.proj-card:hover{border-color:var(--accent-border);transform:translateY(-3px)}
+.proj-card:hover::after{opacity:1}
+[dir="rtl"] .proj-card::after{background:linear-gradient(270deg,var(--accent),var(--accent2),transparent)}
+.proj-status{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--accent2);background:var(--accent-bg);border:1px solid var(--accent-border);
+  border-radius:6px;padding:5px 12px;margin-bottom:16px;width:fit-content;
+}
+.proj-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.proj-title{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;
+  color:var(--text);letter-spacing:-.5px;margin-bottom:14px;
+}
+.proj-desc{
+  font-size:14px;color:var(--text2);line-height:1.85;
+  margin-bottom:22px;font-weight:300;max-width:600px;
+}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tag{
+  font-size:11px;color:var(--tag-text);background:var(--tag-bg);
+  border:1px solid var(--tag-border);border-radius:6px;padding:5px 12px;
+}
+.proj-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.proj-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:6px}
+.proj-big-num{
+  font-family:'Syne',sans-serif;font-size:72px;font-weight:800;
+  color:var(--surface3);letter-spacing:-4px;line-height:1;user-select:none;
+}
+.proj-year{font-size:11px;color:var(--text3);letter-spacing:1px}
+.no-demo{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--text3);
+  border:1px dashed var(--border2);border-radius:8px;padding:10px 16px;
+}
+
+/* CONTACT */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.contact-big{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(34px,5vw,64px);font-weight:800;
+  color:var(--text);letter-spacing:-2px;line-height:1.1;margin-bottom:22px;
+}
+.contact-big .accent{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.contact-sub{font-size:15px;color:var(--text2);line-height:1.75;font-weight:300;margin-bottom:36px}
+.contact-links{display:flex;flex-direction:column;gap:14px}
+.contact-link{
+  display:flex;align-items:center;gap:16px;
+  text-decoration:none;padding:18px 20px;
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:14px;transition:border-color .2s,transform .15s;
+}
+.contact-link:hover{border-color:var(--accent-border);transform:translateX(5px)}
+[dir="rtl"] .contact-link:hover{transform:translateX(-5px)}
+.contact-icon{
+  width:40px;height:40px;background:var(--accent-bg);border:1px solid var(--accent-border);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;color:var(--accent2);
+}
+.cl-label{font-size:11px;color:var(--text3);letter-spacing:.5px;display:block;margin-bottom:3px}
+.cl-val{font-size:14px;color:var(--text);font-weight:500}
+
+/* FOOTER */
+footer{
+  padding:32px 52px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text2)}
+.footer-copy{font-size:12px;color:var(--text3)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:800px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .hero{padding:100px 24px 70px}
+  section{padding:64px 24px}
+  .about-grid,.skills-layout,.contact-inner{grid-template-columns:1fr;gap:40px}
+  .proj-card{grid-template-columns:1fr;padding:28px}
+  .proj-side{flex-direction:row;align-items:center}
+  footer{padding:24px;flex-direction:column;gap:8px;text-align:center}
+  .hero-orb,.hero-orb2{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">AM<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about"    data-en="About"    data-ar="عنّي">About</a>
+    <a href="#skills"   data-en="Skills"   data-ar="المهارات">Skills</a>
+    <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+    <a href="#contact"  data-en="Contact"  data-ar="تواصل">Contact</a>
+  </div>
+  <div class="nav-controls">
+    <button class="ctrl-btn lang-btn" id="langBtn">EN</button>
+    <button class="ctrl-btn" id="themeBtn">☀</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-tag reveal">
+    <div class="hero-tag-dot"></div>
+    <span data-en="Full Stack Developer" data-ar="مطوّر ويب شامل">Full Stack Developer</span>
+  </div>
+  <h1 class="hero-name reveal d1">
+    <span class="hi" data-en="Hi, I'm" data-ar="مرحباً،">Hi, I'm</span><br>
+    <span class="accent">Amer</span>
+  </h1>
+  <p class="hero-sub reveal d2"
+    data-en="I craft clean, performant web experiences — from pixel-perfect frontends to robust backends. Based in Jordan, building for the world."
+    data-ar="أبني تجارب ويب نظيفة وعالية الأداء — من واجهات مصقولة إلى خوادم خلفية متينة. أقيم في الأردن وأبني للعالم.">
+    I craft clean, performant web experiences — from pixel-perfect frontends to robust backends. Based in Jordan, building for the world.
+  </p>
+  <div class="hero-btns reveal d3">
+    <a href="#projects" class="btn-main" data-en="View My Work" data-ar="شاهد أعمالي">View My Work</a>
+    <a href="#contact"  class="btn-ghost" data-en="Get In Touch"  data-ar="تواصل معي">Get In Touch</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-en="Scroll to explore" data-ar="اسحب للاستكشاف">Scroll to explore</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-header reveal">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title" data-en="About Me" data-ar="عنّي">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p data-en="I'm <strong>Amer</strong>, a Full Stack developer who loves building products at the intersection of thoughtful design and solid engineering."
+         data-ar="أنا <strong>عامر</strong>، مطوّر Full Stack أحب بناء منتجات تجمع بين التصميم المدروس والهندسة البرمجية المتينة.">
+        I'm <strong>Amer</strong>, a Full Stack developer who loves building products at the intersection of thoughtful design and solid engineering.
+      </p>
+      <p data-en="My stack covers both ends — React on the frontend, Node.js &amp; Python on the backend — with a strong focus on clean code, performance, and real user impact."
+         data-ar="أتقن الطرفين — React في الواجهة الأمامية، Node.js وPython في الخلفية — مع تركيز على الكود النظيف والأداء والأثر الحقيقي.">
+        My stack covers both ends — React on the frontend, Node.js &amp; Python on the backend — with a strong focus on clean code, performance, and real user impact.
+      </p>
+      <p data-en="Currently based in <strong>Jordan</strong>. Open to remote work and exciting collaborations."
+         data-ar="أقيم حالياً في <strong>الأردن</strong>. منفتح على العمل عن بُعد والتعاونات المثيرة.">
+        Currently based in <strong>Jordan</strong>. Open to remote work and exciting collaborations.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-box">
+        <div class="stat-num">2+</div>
+        <div class="stat-label" data-en="Projects Shipped" data-ar="مشاريع مكتملة">Projects Shipped</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5+</div>
+        <div class="stat-label" data-en="Technologies" data-ar="تقنيات">Technologies</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">AI</div>
+        <div class="stat-label" data-en="ML Experience" data-ar="خبرة AI">ML Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">JO</div>
+        <div class="stat-label" data-en="Based in Jordan" data-ar="الأردن">Based in Jordan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header reveal">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title" data-en="Tech Stack" data-ar="المهارات التقنية">Tech Stack</h2>
+  </div>
+  <div class="skills-layout">
+    <div class="skill-cat reveal">
+      <div class="skill-cat-icon">◈</div>
+      <div class="skill-cat-name" data-en="Frontend" data-ar="الواجهة الأمامية">Frontend</div>
+      <div class="skill-list">
+        <div class="skill-item"><span>React</span><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-item"><span>JavaScript</span><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-item"><span>HTML / CSS</span><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-cat reveal d1">
+      <div class="skill-cat-icon">⬡</div>
+      <div class="skill-cat-name" data-en="Backend" data-ar="الواجهة الخلفية">Backend</div>
+      <div class="skill-list">
+        <div class="skill-item"><span>Node.js</span><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-item"><span>Python</span><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+        <div class="skill-item"><span>PHP</span><div class="skill-bar"><div class="skill-fill" data-width="68"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-cat reveal d2">
+      <div class="skill-cat-icon">◇</div>
+      <div class="skill-cat-name" data-en="Tools & AI" data-ar="الأدوات والذكاء الاصطناعي">Tools & AI</div>
+      <div class="skill-list">
+        <div class="skill-item"><span>Git / GitHub</span><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+        <div class="skill-item"><span>MongoDB</span><div class="skill-bar"><div class="skill-fill" data-width="72"></div></div></div>
+        <div class="skill-item"><span>AI / NLP</span><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header reveal">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title" data-en="Projects" data-ar="المشاريع">Projects</h2>
+  </div>
+  <div class="projects-list">
+
+    <div class="proj-card reveal">
+      <div>
+        <div class="proj-status">
+          <div class="proj-dot"></div>
+          <span data-en="Web Application" data-ar="تطبيق ويب">Web Application</span>
+        </div>
+        <h3 class="proj-title" data-en="Smart Study Planner" data-ar="مخطط الدراسة الذكي">Smart Study Planner</h3>
+        <p class="proj-desc"
+          data-en="A smart study planning web app that helps students organize their schedule automatically. Users input subjects, exam dates, difficulty levels, and required study hours — the system generates an optimized daily plan based on smart prioritization."
+          data-ar="تطبيق ويب ذكي يساعد الطلاب على تنظيم جدول مذاكرتهم تلقائياً. يُدخل الطالب المواد وتواريخ الامتحانات ومستويات الصعوبة والساعات المطلوبة — فيولّد النظام خطة يومية مُحسَّنة مبنية على الأولويات.">
+          A smart study planning web app that helps students organize their schedule automatically. Users input subjects, exam dates, difficulty levels, and required study hours — the system generates an optimized daily plan based on smart prioritization.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">React</span><span class="tag">Node.js</span>
+          <span class="tag">MongoDB</span><span class="tag">Scheduling Algorithm</span><span class="tag">Dashboard</span>
+        </div>
+        <div class="proj-btns">
+
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-big-num">01</div>
+        <div class="proj-year">2025</div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div>
+        <div class="proj-status">
+          <div class="proj-dot"></div>
+          <span data-en="AI Model — Team Project" data-ar="نموذج ذكاء اصطناعي — مشروع جماعي">AI Model — Team Project</span>
+        </div>
+        <h3 class="proj-title">BTEC Boot</h3>
+        <p class="proj-desc"
+          data-en="Jordan introduced a new educational system called BTEC. Together with a team, we built an AI model trained to answer students' questions about this system and solve curriculum exercises — making the transition to the new framework easier for students across Jordan. The model is not publicly hosted due to its nature, but the concept, architecture, and impact are documented here."
+          data-ar="أضاف الأردن نظاماً تعليمياً جديداً يُعرف بـ BTEC. بالتعاون مع فريق متميز، طوّرنا نموذج ذكاء اصطناعي مدرَّب للإجابة على أسئلة الطلاب حول هذا النظام وحل تمارين المنهاج — لتسهيل انتقال الطلاب في أنحاء الأردن إلى الإطار التعليمي الجديد. النموذج غير مستضاف علناً، لكن الفكرة والهندسة والأثر موثّقة هنا.">
+          Jordan introduced a new educational system called BTEC. Together with a team, we built an AI model trained to answer students' questions about this system and solve curriculum exercises — making the transition to the new framework easier for students across Jordan. The model is not publicly hosted due to its nature, but the concept, architecture, and impact are documented here.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">Python</span><span class="tag">AI / NLP</span>
+          <span class="tag">Machine Learning</span><span class="tag">Education</span>
+          <span class="tag">BTEC</span><span class="tag">Team Project</span>
+        </div>
+        <div class="proj-btns">
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-big-num">02</div>
+        <div class="proj-year">2025</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header reveal">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title" data-en="Let's Talk" data-ar="تواصل معي">Let's Talk</h2>
+  </div>
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="contact-big"
+        data-en="Got a project <span class='accent'>in mind?</span>"
+        data-ar="عندك مشروع <span class='accent'>في بالك؟</span>">
+        Got a project <span class="accent">in mind?</span>
+      </div>
+      <p class="contact-sub"
+        data-en="I'm always open to new ideas, collaborations, or just a good conversation about tech and building things that matter."
+        data-ar="أنا دائماً منفتح على أفكار جديدة وتعاونات، أو حتى نقاش ممتع حول التقنية وبناء ما يهم.">
+        I'm always open to new ideas, collaborations, or just a good conversation about tech and building things that matter.
+      </p>
+      <a href="mailto:amer@email.com" class="btn-main" data-en="Send Me an Email" data-ar="أرسل لي رسالة">Send Me an Email</a>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:amer@email.com" class="contact-link">
+        <div class="contact-icon">✉</div>
+        <div>
+          <span class="cl-label" data-en="Email" data-ar="البريد الإلكتروني">Email</span>
+          <span class="cl-val">myamerhammam@gmail.com</span>
+        </div>
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-icon">⌥</div>
+        <div><span class="cl-label">GitHub</span><span class="cl-val">github.com/amer</span></div>
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-icon">◈</div>
+        <div><span class="cl-label">LinkedIn</span><span class="cl-val">linkedin.com/in/amer</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Amer — Full Stack Developer</div>
+  <div class="footer-copy" data-en="© 2026 · Built with passion in Jordan" data-ar="© 2026 · صُنع بشغف في الأردن">© 2026 · Built with passion in Jordan</div>
+</footer>
+
+<script>
+let isDark=true,isAr=false;
+const root=document.documentElement;
+
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  isDark=!isDark;
+  root.setAttribute('data-theme',isDark?'':'light');
+  document.getElementById('themeBtn').textContent=isDark?'☀':'☾';
+});
+
+document.getElementById('langBtn').addEventListener('click',()=>{
+  isAr=!isAr;
+  root.setAttribute('lang',isAr?'ar':'en');
+  root.setAttribute('dir',isAr?'rtl':'ltr');
+  document.getElementById('langBtn').textContent=isAr?'AR':'EN';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const v=el.getAttribute(isAr?'data-ar':'data-en');
+    if(v)el.innerHTML=v;
+  });
+});
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('visible');
+    e.target.querySelectorAll('.skill-fill').forEach(b=>{
+      setTimeout(()=>{b.style.width=b.dataset.width+'%'},150);
+    });
+    io.unobserve(e.target);
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.borderBottomColor=
+    window.scrollY>50?'var(--border2)':'var(--border)';
+});
+</script>
+</body>
+</html>
